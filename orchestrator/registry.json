@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "notion": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "NOTION_TOKEN": ""
+      },
+      "transport": "stdio"
+    },
+    "slack": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": ["-y", "slack-mcp-server@latest", "--transport", "stdio"],
+      "env": {
+        "SLACK_MCP_XOXC_TOKEN": "",
+        "SLACK_MCP_XOXD_TOKEN": ""
+      },
+      "transport": "stdio"
+    }
+  },
+  "routes": [
+    { "action": "TM.GetTask", "provider": "taskmaster", "tool": "get_task" },
+    {
+      "action": "TM.SetTaskStatus",
+      "provider": "taskmaster",
+      "tool": "set_task_status"
+    },
+
+    {
+      "action": "Docs.UpsertPage",
+      "provider": "notion",
+      "tool": "notion.upsertPage"
+    },
+
+    {
+      "action": "Comms.SendMessage",
+      "provider": "slack",
+      "tool": "slack.postMessage"
+    },
+
+    {
+      "action": "Repo.CreateIssue",
+      "provider": "github",
+      "tool": "github.createIssue"
+    },
+    {
+      "action": "Repo.CommentPR",
+      "provider": "github",
+      "tool": "github.createComment"
+    },
+    {
+      "action": "Repo.SetStatus",
+      "provider": "github",
+      "tool": "github.createCheckRun"
+    }
+  ],
+  "defaults": { "docs": "notion", "comms": "slack", "repo": "github" }
+}
